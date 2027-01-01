@@ -1,8 +1,27 @@
 # Sonic Anima
 
-Self-hosted, local-first **AI Music Curation, Tri-Modal RAG & 3D Acoustic Constellation** platform for large local music libraries (~25,000–30,000+ `FLAC`, `WAV`, and `MP3` tracks).
+**Rediscover the music you already own.**
 
 > **Languages:** [English](README.md) · [Leer en español](README.es.md) · **License:** [MIT](LICENSE)
+
+If you have thousands of songs sitting on a hard drive or a NAS, chances are you only ever play a small handful of them. Sonic Anima is an app you run on your own computer that "listens" to your entire collection — how every track sounds and what its lyrics are about — and turns that into fun, useful ways to enjoy it again:
+
+- 💬 **Talk to your library.** Ask things like *"sad songs about leaving home"* or *"something like this album, but calmer"*, and an AI assistant answers using the songs you actually have.
+- 🌌 **Explore your music as a 3D galaxy.** Every song is a star, and songs that sound alike sit close together, so you can wander around and stumble upon forgotten corners of your collection.
+- 💎 **Find forgotten gems and new favourites.** Get suggestions from your own shelves that you haven't played in years, plus new artists and releases you'll probably love, with 30-second previews and links to buy them in lossless quality.
+- 📖 **Understand your albums.** Read what each song and concept album is really about, browse your library by themes (love, loss, rebellion…) and genres.
+- 🎛️ **Play DJ and tidy up.** Build smooth transitions between any two songs, or detect duplicates and alternate versions without touching your files.
+
+**Private by design:** everything runs locally. Your music files, listening history and AI models stay on your machine; online services such as Last.fm, Plex or MusicBrainz are entirely optional.
+
+**Who is it for?** Music lovers with a big local library (`FLAC`, `WAV`, `MP3`; tested with ~30,000 tracks) who want more than a regular player. It works best on a Windows PC with an NVIDIA GPU and a local LLM server ([LM Studio](https://lmstudio.ai/) or [Ollama](https://ollama.com/)).
+
+<details>
+<summary><b>Under the hood</b></summary>
+
+Sonic Anima is a self-hosted, local-first **AI Music Curation, Tri-Modal RAG & 3D Acoustic Constellation** platform: FastAPI + an isolated GPU compute worker, SQLite (WAL + FTS5), MERT / LAION-CLAP audio embeddings, multilingual E5 lyric embeddings with a reranker, UMAP + HDBSCAN, and a React + Three.js (GLSL) frontend. The full technical breakdown follows below.
+
+</details>
 
 ---
 
