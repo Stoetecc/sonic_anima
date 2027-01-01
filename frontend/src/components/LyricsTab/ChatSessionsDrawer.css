@@ -1,0 +1,229 @@
+.chat-sessions-drawer {
+  margin: 0.35rem 0.65rem 0.45rem;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 10px;
+  background: rgba(9, 14, 26, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  max-height: 310px;
+  overflow: hidden;
+}
+
+.csd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.csd-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.csd-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.csd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.48rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.7);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.csd-btn.primary {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.16);
+  color: #f8fafc;
+}
+
+.csd-btn.subtle {
+  font-size: 0.69rem;
+  padding: 0.18rem 0.42rem;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.csd-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(203, 213, 225, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.csd-icon-btn:hover {
+  background: rgba(148, 163, 184, 0.16);
+  color: #fff;
+}
+
+.csd-icon-btn.is-pinned {
+  color: #38bdf8;
+}
+
+.csd-icon-btn.danger:hover {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.csd-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.55rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.csd-search-wrap input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #f1f5f9;
+  font-size: 0.76rem;
+  outline: none;
+}
+
+.csd-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.3rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.csd-group-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(148, 163, 184, 0.75);
+  padding: 0.15rem 0.3rem;
+}
+
+.csd-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 7px;
+  padding: 0.26rem 0.35rem;
+  border: 1px solid transparent;
+}
+
+.csd-item:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.csd-item.is-active {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+.csd-item-main {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0;
+}
+
+.csd-item-title {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.76rem;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.csd-pin-ic {
+  color: #38bdf8;
+  flex: 0 0 auto;
+}
+
+.csd-item-meta {
+  font-size: 0.66rem;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.csd-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.csd-edit-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.csd-edit-row input {
+  flex: 1;
+  border-radius: 5px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.csd-empty {
+  padding: 0.9rem 0.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.csd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.csd-note {
+  font-size: 0.68rem;
+  color: #38bdf8;
+}
+
+.tab-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+  display: inline-block;
+  margin-left: 0.2rem;
+}

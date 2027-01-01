@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  frontend:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Typecheck & build
+        working-directory: frontend
+        run: npm run build
+
+  backend:
+    name: Backend Tests, Links & Windows Launcher
+    runs-on: windows-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}\backend
+      HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+      SONIC_ANIMA_DISABLE_RAG_PREWARM: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install ffmpeg for audio fixture tests
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+          }
+          ffmpeg -version | Select-Object -First 1
+
+      - name: Install CPU PyTorch & backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r backend/requirements.txt
+
+      - name: Build Windows launcher (no PDB)
+        shell: cmd
+        run: |
+          call build_launcher.bat
+          if not exist SonicAnima.exe exit /b 1
+
+      - name: Check docs/map links
+        run: python docs/map/check_links.py
+
+      - name: Run deterministic backend tests
+        shell: pwsh
+        run: |
+          $tests = @(
+            "backend\tests\test_core_infra.py",
+            "backend\tests\test_traza_integration.py",
+            "backend\tests\test_export_api.py",
+            "backend\tests\test_lmstudio_features.py",
+            "backend\tests\test_lastfm_window_sync.py",
+            "backend\tests\test_retag_lyrics.py",
+            "backend\tests\test_recommendations.py",
+            "backend\tests\test_audio_lab.py",
+            "backend\tests\test_album_context_tracks.py",
+            "backend\tests\test_chat_sessions.py",
+            "backend\tests\test_chatbot_scrobble_filters.py",
+            "backend\tests\test_duplicate_detector.py",
+            "backend\tests\test_experiments_transition.py",
+            "backend\tests\test_pipeline_estimator.py",
+            "backend\tests\test_system_metrics.py"
+          )
+          foreach ($t in $tests) {
+            if (Test-Path $t) {
+              Write-Host "==> Running $t" -ForegroundColor Cyan
+              python $t
+              if ($LASTEXITCODE -ne 0) {
+                throw "Test failed: $t (exit code $LASTEXITCODE)"
+              }
+            }
+          }

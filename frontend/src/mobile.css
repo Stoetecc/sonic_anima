@@ -1,0 +1,731 @@
+/* ============================================================================
+   Sonic Anima — Adaptación Responsive Nivel 2 (Móvil y Tablet)
+   Cargada al final desde main.tsx para sobrescribir limpiamente sin tocar
+   los estilos de escritorio (> 900px / > 1180px).
+   ============================================================================ */
+
+/* --- 0. Base moderna segura en todos los viewports --- */
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  min-width: 0;
+}
+
+.app-main {
+  min-height: 0;
+  min-width: 0;
+}
+
+.webgl-container {
+  touch-action: none;
+}
+
+.vts-mobile-controls-toggle {
+  display: none;
+}
+
+.vts-deck-collapsible {
+  display: contents;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+/* Ergonomía táctil en pantallas con puntero grueso */
+@media (pointer: coarse) {
+  .tab-btn,
+  .sys-tab-btn,
+  .btn-secondary,
+  .btn-primary,
+  .discover-subtab-btn,
+  .nr-mode-tab,
+  .settings-nav-btn,
+  .hud-btn {
+    min-height: 38px;
+  }
+
+  .ctrl-select,
+  .ctrl-select-sm,
+  .discover-search-input {
+    min-height: 38px;
+  }
+}
+
+/* --- 1. Ajustes intermedios (<= 1180px) para split de Lírica/Chat --- */
+@media (max-width: 1180px) {
+  .lyrics-main-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyrics-chat-col {
+    position: static;
+    top: auto;
+    height: 70dvh;
+    min-height: 420px;
+    max-height: 700px;
+  }
+}
+
+/* --- 2. Ajustes de Opciones (<= 960px): barra horizontal deslizable --- */
+@media (max-width: 960px) {
+  .settings-body-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-sidebar {
+    padding: 0.6rem 0.7rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    overflow-x: hidden;
+  }
+
+  .settings-nav-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.4rem;
+    padding-bottom: 2px;
+  }
+
+  .settings-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .settings-nav-btn {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .settings-content-scroll {
+    padding: 0.75rem;
+  }
+
+  .settings-section-header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .settings-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .settings-row-control {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* --- 3. Tablet y Móvil (<= 900px) --- */
+@media (max-width: 900px) {
+  /* Header & Navegación */
+  .app-header {
+    padding: 0.45rem 0.65rem;
+    padding-top: max(0.45rem, env(safe-area-inset-top, 0px));
+    padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.65rem, env(safe-area-inset-right, 0px));
+    gap: 0.45rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .brand-block {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .brand-block h1 {
+    font-size: 0.98rem;
+  }
+
+  .app-header-nav-wrap {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .app-tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.3rem;
+    padding-bottom: 2px;
+  }
+
+  .app-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.77rem;
+  }
+
+  .app-system-actions {
+    flex: 0 0 auto;
+    padding-left: 0.45rem;
+    border-left: 1px solid var(--border-subtle);
+    gap: 0.28rem;
+  }
+
+  /* Toasts globales */
+  .global-toast-container {
+    top: max(0.55rem, env(safe-area-inset-top, 0px));
+    left: 0.65rem;
+    right: 0.65rem;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+
+  .global-popup-toast {
+    width: 100%;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .global-popup-toast .toast-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  /* --- Constelaciones 3D --- */
+  .visualizer-layout.vts-soul-theme {
+    padding: 0.35rem;
+    gap: 0.35rem;
+  }
+
+  .visualizer-layout.vts-soul-theme .vts-top-deck {
+    padding: 0.5rem 0.65rem;
+    border-radius: 11px;
+    gap: 0.42rem;
+  }
+
+  .vts-deck-header {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .vts-hero-title-wrap {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .vts-deck-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .vts-mobile-controls-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .vts-mobile-controls-toggle.is-open {
+    border-color: rgba(168, 85, 247, 0.7);
+    background: rgba(168, 85, 247, 0.22);
+    color: #fff;
+  }
+
+  .vts-deck-collapsible {
+    display: none;
+  }
+
+  .vts-top-deck.is-mobile-expanded .vts-deck-collapsible {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 52dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 0.35rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .visualizer-toolbar {
+    padding: 0.55rem 0.4rem;
+    gap: 0.55rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .visualizer-toolbar .toolbar-group,
+  .visualizer-toolbar .toolbar-group-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .visualizer-toolbar .segmented-control {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .visualizer-toolbar .segmented-control::-webkit-scrollbar {
+    display: none;
+  }
+
+  .visualizer-toolbar .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .vts-contextual-row,
+  .vts-fourth-dim-bar,
+  .manual-axes-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .manual-axes-col,
+  .vts-4d-ctrl {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lyric-theme-legend-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .legend-pills-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+
+  .canvas-hud-top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+  }
+
+  .hud-pill,
+  .hud-btn {
+    font-size: 0.7rem;
+    padding: 0.28rem 0.55rem;
+  }
+
+  .sphere-control-bar {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-width: none;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  /* Inspector de pista: oculto vacío, bottom-sheet con canción seleccionada */
+  .inspector-panel.inspector-empty {
+    display: none;
+  }
+
+  .inspector-panel:not(.inspector-empty) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 68dvh;
+    max-height: 82dvh;
+    z-index: 45;
+    border-left: none;
+    border-top: 1px solid var(--border-accent);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.74);
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Panel de Constelaciones como overlay adaptable */
+  .constellation-hud-panel {
+    top: 0.45rem;
+    left: 0.45rem;
+    right: 0.45rem;
+    bottom: 0.45rem;
+    width: auto;
+    height: auto;
+    max-height: none;
+    z-index: 46;
+  }
+
+  /* Modal Guía & Glosario */
+  .algo-modal-backdrop {
+    padding: 0.4rem;
+  }
+
+  .algo-modal-window {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 12px;
+  }
+
+  .algo-modal-header {
+    padding: 0.75rem 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .algo-modal-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .algo-modal-body {
+    padding: 0.75rem 0.9rem;
+  }
+
+  /* --- Lírica, Temas & Chatbot IA --- */
+  .lyrics-tab-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .lyrics-header-actions {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .lyrics-pipeline-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyrics-search-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .lyrics-search-controls > * {
+    min-width: 0;
+  }
+
+  .lyrics-multifilter-popover {
+    left: 0 !important;
+    right: auto !important;
+    width: min(420px, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .lyrics-chat-col {
+    padding: 0.75rem;
+  }
+
+  .chat-model-bar {
+    gap: 0.4rem;
+  }
+
+  .chat-model-select-wrap {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* --- Descubrimiento & Last.fm --- */
+  .discover-hero-bar {
+    padding: 0.75rem 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .discover-hero-actions {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .discover-controls-deck {
+    padding: 0.6rem 0.7rem;
+  }
+
+  .discover-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .discover-subtabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .discover-subtab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .discover-filters-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .discover-search-wrap,
+  .discover-filter-group {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .nr-tabs-and-sync-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .nr-mode-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nr-mode-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .nr-sync-controls {
+    flex-wrap: wrap;
+  }
+
+  /* --- Experimentos --- */
+  .experiments-tab-root {
+    padding: 0.65rem;
+  }
+
+  /* --- Procesamiento --- */
+  .analysis-tab-shell.ats-soul-theme .ats-hero-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.8rem 0.85rem;
+  }
+
+  .analysis-tab-shell.ats-soul-theme .ats-hero-actions {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .analysis-tab-shell.ats-soul-theme .pipeline-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline-flowchart-wrap,
+  .analysis-table-wrap,
+  .ticker-chips-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  .precompute-modal-overlay {
+    padding: 0.4rem;
+  }
+
+  .precompute-modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 12px;
+  }
+
+  .precompute-modal-footer {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+}
+
+/* --- 4. Móvil estándar (<= 768px) --- */
+@media (max-width: 768px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .sys-metrics-bar {
+    display: none;
+  }
+
+  .app-system-actions {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .lyrics-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .lyrics-settings-drawer {
+    padding: 0.7rem;
+  }
+}
+
+/* --- 5. Móvil compacto (<= 640px) --- */
+@media (max-width: 640px) {
+  .sys-tab-btn span {
+    display: none;
+  }
+
+  .sys-tab-btn {
+    padding: 0.42rem 0.5rem;
+  }
+
+  .tab-btn {
+    padding: 0.38rem 0.56rem;
+    font-size: 0.74rem;
+    gap: 0.32rem;
+  }
+
+  .header-offline-pill span {
+    display: none;
+  }
+
+  /* Constelaciones 3D: compactar cabecera */
+  .vts-kpi-pill {
+    display: none;
+  }
+
+  /* Modales de letras y álbum a pantalla casi completa */
+  .lyrics-modal-backdrop {
+    padding: 0.35rem;
+  }
+
+  .lyrics-modal-card,
+  .lyrics-modal-card.album-inspector-modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 94dvh;
+    border-radius: 12px;
+  }
+
+  .album-inspector-head {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .album-persistent-player-wrap {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .album-persistent-player-bar {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .lyrics-chat-col {
+    height: 74dvh;
+    min-height: 380px;
+  }
+
+  /* MacroThemesShowcase */
+  .mts-grid,
+  .macro-themes-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Descubrimiento: tarjetas en 1 columna y drawer a pantalla completa */
+  .discover-cards-grid,
+  .nr-releases-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .discover-card-footer {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .discover-wishlist-row {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .discover-drawer-panel {
+    width: 100vw;
+    width: 100dvw;
+    max-width: 100%;
+    border-left: none;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .discover-drawer-header {
+    padding: 0.8rem 0.9rem;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .discover-drawer-cover {
+    width: 68px;
+    height: 68px;
+  }
+
+  /* Procesamiento: KPIs en 1 columna si es muy estrecho */
+  .analysis-tab-shell.ats-soul-theme .pipeline-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Opciones */
+  .settings-section-card {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .lyrics-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

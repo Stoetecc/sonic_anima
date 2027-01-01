@@ -1,0 +1,1379 @@
+/* ============================================================================
+   AnalysisTabSoulTheme: Rediseño Cohesivo "Alma Musical" (Pestaña 2 - AnalysisTab)
+   Estrictamente encapsulado bajo .analysis-tab-shell.ats-soul-theme
+   ============================================================================ */
+
+@keyframes atsPulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.18);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0);
+  }
+}
+
+.analysis-tab-shell.ats-soul-theme {
+  --ats-accent: #38bdf8;
+  --ats-border: rgba(56, 189, 248, 0.26);
+  --ats-border-strong: rgba(56, 189, 248, 0.52);
+  --ats-glow-soft: rgba(56, 189, 248, 0.11);
+  --ats-glow-med: rgba(56, 189, 248, 0.2);
+
+  max-width: none;
+  padding: 1.15rem 1.5rem 2.8rem;
+  gap: 0;
+  background:
+    radial-gradient(ellipse 70% 280px at 16% 0%, var(--ats-glow-soft), transparent 72%),
+    radial-gradient(ellipse 55% 240px at 86% 0%, rgba(129, 140, 248, 0.08), transparent 70%),
+    #060911;
+}
+
+.analysis-tab-shell.ats-soul-theme.is-running {
+  --ats-accent: #22d3ee;
+  --ats-border: rgba(34, 211, 238, 0.36);
+  --ats-border-strong: rgba(34, 211, 238, 0.65);
+  --ats-glow-soft: rgba(34, 211, 238, 0.14);
+  --ats-glow-med: rgba(34, 211, 238, 0.24);
+}
+
+.analysis-tab-shell.ats-soul-theme.is-paused {
+  --ats-accent: #f59e0b;
+  --ats-border: rgba(245, 158, 11, 0.36);
+  --ats-border-strong: rgba(245, 158, 11, 0.64);
+  --ats-glow-soft: rgba(245, 158, 11, 0.13);
+  --ats-glow-med: rgba(245, 158, 11, 0.22);
+}
+
+.analysis-tab-shell.ats-soul-theme.is-completed {
+  --ats-accent: #10b981;
+  --ats-border: rgba(16, 185, 129, 0.34);
+  --ats-border-strong: rgba(16, 185, 129, 0.6);
+  --ats-glow-soft: rgba(16, 185, 129, 0.12);
+  --ats-glow-med: rgba(16, 185, 129, 0.22);
+}
+
+.analysis-tab-shell.ats-soul-theme.is-disconnected {
+  --ats-accent: #ef4444;
+  --ats-border: rgba(239, 68, 68, 0.4);
+  --ats-border-strong: rgba(239, 68, 68, 0.68);
+  --ats-glow-soft: rgba(239, 68, 68, 0.14);
+  --ats-glow-med: rgba(239, 68, 68, 0.24);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-inner-container {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Scrollbars sutiles en cristal oscuro */
+.analysis-tab-shell.ats-soul-theme,
+.analysis-tab-shell.ats-soul-theme .ticker-chips-scroll,
+.analysis-tab-shell.ats-soul-theme .precompute-modal-card {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) rgba(6, 9, 17, 0.4);
+}
+
+.analysis-tab-shell.ats-soul-theme::-webkit-scrollbar,
+.analysis-tab-shell.ats-soul-theme .ticker-chips-scroll::-webkit-scrollbar,
+.analysis-tab-shell.ats-soul-theme .precompute-modal-card::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.analysis-tab-shell.ats-soul-theme::-webkit-scrollbar-track,
+.analysis-tab-shell.ats-soul-theme .ticker-chips-scroll::-webkit-scrollbar-track,
+.analysis-tab-shell.ats-soul-theme .precompute-modal-card::-webkit-scrollbar-track {
+  background: rgba(6, 9, 17, 0.45);
+  border-radius: 999px;
+}
+
+.analysis-tab-shell.ats-soul-theme::-webkit-scrollbar-thumb,
+.analysis-tab-shell.ats-soul-theme .ticker-chips-scroll::-webkit-scrollbar-thumb,
+.analysis-tab-shell.ats-soul-theme .precompute-modal-card::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+.analysis-tab-shell.ats-soul-theme::-webkit-scrollbar-thumb:hover,
+.analysis-tab-shell.ats-soul-theme .ticker-chips-scroll::-webkit-scrollbar-thumb:hover,
+.analysis-tab-shell.ats-soul-theme .precompute-modal-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.46);
+}
+
+/* ============================================================================
+   1. Hero Header Atmosférico & Botones Unificados
+   ============================================================================ */
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-header {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(11, 17, 30, 0.94);
+  border: 1px solid var(--ats-border);
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 68% 145% at 88% 12%,
+    var(--ats-glow-med),
+    rgba(11, 17, 30, 0.93) 64%
+  );
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    var(--ats-accent),
+    var(--ats-border-strong) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-header > :not(.ats-accent-bar) {
+  position: relative;
+  z-index: 1;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 280px;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--ats-border-strong);
+  background: var(--ats-glow-soft);
+  color: var(--ats-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .header-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+}
+
+.analysis-tab-shell.ats-soul-theme .header-subtitle {
+  margin-top: 0.04rem;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: #94a3b8;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--ats-border-strong);
+  background: var(--ats-glow-soft);
+  color: #f1f5f9;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ats-accent);
+  animation: atsPulseDot 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.44rem 0.82rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--ats-border-strong);
+  background: rgba(30, 41, 59, 0.82);
+  color: #ffffff;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.44rem 0.86rem;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(99, 102, 241, 0.88));
+  color: #ffffff;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px rgba(56, 189, 248, 0.22);
+  transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 18px rgba(56, 189, 248, 0.32);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.24);
+  background: rgba(239, 68, 68, 0.08);
+  color: #fda4af;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.13s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #ffe4e6;
+}
+
+/* ============================================================================
+   2. 4 KPI Cards ("Alma Musical")
+   ============================================================================ */
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-grid {
+  gap: 0.78rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(11, 17, 30, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 0.82rem;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 92% 8%, rgba(148, 163, 184, 0.14), transparent 62%);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-cyan {
+  border-color: rgba(56, 189, 248, 0.28);
+}
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-cyan::before {
+  background: radial-gradient(circle at 92% 8%, rgba(56, 189, 248, 0.22), transparent 62%);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-blue {
+  border-color: rgba(96, 165, 250, 0.28);
+}
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-blue::before {
+  background: radial-gradient(circle at 92% 8%, rgba(96, 165, 250, 0.22), transparent 62%);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-purple {
+  border-color: rgba(168, 85, 247, 0.28);
+}
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-purple::before {
+  background: radial-gradient(circle at 92% 8%, rgba(168, 85, 247, 0.22), transparent 62%);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-emerald {
+  border-color: rgba(16, 185, 129, 0.28);
+}
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-emerald::before {
+  background: radial-gradient(circle at 92% 8%, rgba(16, 185, 129, 0.22), transparent 62%);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-cyan:hover {
+  border-color: rgba(56, 189, 248, 0.56);
+}
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-blue:hover {
+  border-color: rgba(96, 165, 250, 0.56);
+}
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-purple:hover {
+  border-color: rgba(168, 85, 247, 0.56);
+}
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card.accent-emerald:hover {
+  border-color: rgba(16, 185, 129, 0.56);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card .kpi-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-kpi-card .kpi-main-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-kpi-bar {
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-kpi-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* ============================================================================
+   3. Diagrama de Flujo & Monitor de Ejecución en Vivo
+   ============================================================================ */
+
+.analysis-tab-shell.ats-soul-theme .flowchart-container {
+  position: relative;
+  overflow: hidden;
+  background: rgba(11, 17, 30, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-scroll-viewport::before {
+  background: linear-gradient(90deg, rgba(11, 17, 30, 0.96), transparent);
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-scroll-viewport::after {
+  background: linear-gradient(270deg, rgba(11, 17, 30, 0.96), transparent);
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-track {
+  gap: 0.5rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-node {
+  min-width: 264px;
+  padding: 0.95rem 1.05rem;
+  background: rgba(6, 10, 20, 0.78);
+  border-color: rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-node.node-destination {
+  min-width: 200px;
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-connector {
+  width: 26px;
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-node.is-clickable {
+  cursor: pointer;
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-node.is-clickable:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-node.node-destination.is-clickable:hover {
+  border-color: rgba(16, 185, 129, 0.65);
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-node.node-running {
+  background: rgba(11, 22, 40, 0.94);
+  border-color: rgba(34, 211, 238, 0.58);
+}
+
+.analysis-tab-shell.ats-soul-theme .flowchart-node.node-completed {
+  background: rgba(8, 22, 24, 0.84);
+  border-color: rgba(16, 185, 129, 0.36);
+}
+
+.analysis-tab-shell.ats-soul-theme .execution-monitor-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(11, 17, 30, 0.96);
+  border: 1px solid var(--ats-border-strong);
+  border-radius: 14px;
+  padding: 1.05rem 1.2rem;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.36),
+    0 0 24px var(--ats-glow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.analysis-tab-shell.ats-soul-theme .current-item-banner,
+.analysis-tab-shell.ats-soul-theme .ticker-chip {
+  background: rgba(6, 10, 20, 0.76);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+/* ============================================================================
+   4. Zona A: Panel Maestro del Pipeline Unificado (1-Clic)
+   ============================================================================ */
+
+.analysis-tab-shell.ats-soul-theme .pipeline-config-wrapper {
+  gap: 1.05rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-master-panel {
+  position: relative;
+  overflow: hidden;
+  background: rgba(11, 17, 30, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-master-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 200px at 90% 0%,
+    rgba(56, 189, 248, 0.12),
+    transparent 68%
+  );
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-master-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-panel-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-panel-icon.purple {
+  border-color: rgba(168, 85, 247, 0.42);
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-panel-title-wrap h3 {
+  font-size: 1rem;
+  font-weight: 750;
+  color: #f8fafc;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-panel-sub {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-top: 0.08rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-config-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(6, 10, 20, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-step-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-step-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-step-hint {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+/* Paso 1: Origen de la Biblioteca */
+.analysis-tab-shell.ats-soul-theme .ats-subcard {
+  background: rgba(6, 10, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 11px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-subcard.ats-source-bar {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-source-input-group {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-source-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .folder-input-text,
+.analysis-tab-shell.ats-soul-theme .recent-folders-select {
+  background: rgba(11, 17, 30, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 0.52rem 0.78rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-source-bar .folder-input-text {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-source-bar .recent-folders-select {
+  max-width: 210px;
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .folder-input-text:focus,
+.analysis-tab-shell.ats-soul-theme .recent-folders-select:focus {
+  outline: none;
+  border-color: var(--ats-border-strong);
+  box-shadow: 0 0 0 3px var(--ats-glow-soft);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-source-divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(148, 163, 184, 0.2);
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-policy-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(11, 17, 30, 0.86);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-policy-toggle-pill:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-policy-toggle-pill.is-upgrade {
+  border-color: rgba(56, 189, 248, 0.44);
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-policy-toggle-pill .toggle-slider.ats-toggle-compact {
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  margin-top: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-policy-toggle-pill .toggle-slider.ats-toggle-compact::after {
+  width: 12px;
+  height: 12px;
+  top: 2px;
+  left: 2px;
+}
+
+.analysis-tab-shell.ats-soul-theme
+  .ats-policy-toggle-pill
+  input[type="checkbox"]:checked
+  + .toggle-slider.ats-toggle-compact::after {
+  transform: translateX(14px);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-policy-toggle-text {
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Paso 2: Presets */
+.analysis-tab-shell.ats-soul-theme .preset-cards-grid {
+  gap: 0.85rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-selection-card {
+  background: rgba(6, 10, 20, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  gap: 0.7rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-selection-card:hover {
+  background: rgba(15, 23, 42, 0.82);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-selection-card.selected {
+  background: radial-gradient(
+      circle at 90% 10%,
+      rgba(56, 189, 248, 0.18),
+      rgba(6, 10, 20, 0.9) 65%
+    );
+  border-color: rgba(56, 189, 248, 0.68);
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.18);
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-sample-spec,
+.analysis-tab-shell.ats-soul-theme .preset-hardware-pill {
+  background: rgba(15, 23, 42, 0.66);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-header-info {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-rec-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  color: #34d399;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-card-tagline {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-gains-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.79rem;
+  color: #e2e8f0;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-gains-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-gains-list svg {
+  color: #22d3ee;
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-lib-est {
+  margin-top: auto;
+  padding-top: 0.48rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-tech-details {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-tech-details summary {
+  cursor: pointer;
+  color: #94a3b8;
+  font-weight: 600;
+  user-select: none;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-tech-details summary:hover {
+  color: #e2e8f0;
+}
+
+.analysis-tab-shell.ats-soul-theme .preset-tech-body {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Paso 3: Fases Incluidas (Grid 2x2 unificado) */
+.analysis-tab-shell.ats-soul-theme .ats-phases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.78rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .toggle-card {
+  background: rgba(6, 10, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 11px;
+  padding: 0.9rem 1rem;
+  gap: 0.65rem;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .toggle-card.toggle-card-wide {
+  grid-column: 1 / -1;
+}
+
+.analysis-tab-shell.ats-soul-theme .toggle-card.is-enabled {
+  border-color: rgba(56, 189, 248, 0.34);
+  background: rgba(11, 20, 36, 0.84);
+}
+
+.analysis-tab-shell.ats-soul-theme .lastfm-status-row {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .sweep-subtoggle {
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.24);
+  border-radius: 9px;
+}
+
+/* Paso 4: Calculadora + Dock de Lanzamiento */
+.analysis-tab-shell.ats-soul-theme .ats-launch-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 20, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: opacity 0.2s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-card.is-refreshing {
+  opacity: 0.78;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-total-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-total-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.15;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-range {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-loading-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-conf-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: help;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-conf--measured {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #34d399;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-conf--partial {
+  background: rgba(6, 182, 212, 0.14);
+  border-color: rgba(6, 182, 212, 0.36);
+  color: #22d3ee;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-conf--initial {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.36);
+  color: #fbbf24;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-uptodate-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  gap: 2px;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-seg {
+  min-width: 2%;
+  height: 100%;
+  transition: flex-grow 0.25s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--scan { background: #64748b; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--audio { background: #06b6d4; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--enrichment { background: #8b5cf6; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--lastfm_sync { background: #ec4899; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--plex_sync { background: #f59e0b; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--projections { background: #10b981; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--lyrics_capture { background: #3b82f6; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--lyrics_llm { background: #a855f7; }
+.analysis-tab-shell.ats-soul-theme .pcalc-seg--album_llm { background: #d946ef; }
+
+.analysis-tab-shell.ats-soul-theme .pcalc-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  padding: 0.24rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row--skipped {
+  opacity: 0.62;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row-label {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row-count {
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row-note {
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row-time {
+  color: #f8fafc;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-row--skipped .pcalc-row-time {
+  color: #fbbf24;
+  font-weight: 500;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-error-line {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.analysis-tab-shell.ats-soul-theme .pcalc-note {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-action-bar {
+  padding-top: 0.72rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  gap: 0.7rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .btn-start-master-pipeline {
+  border-radius: 10px;
+  padding: 0.82rem 1.4rem;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 22px rgba(37, 99, 235, 0.36);
+}
+
+.analysis-tab-shell.ats-soul-theme .btn-start-master-pipeline:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 8px 28px rgba(56, 189, 248, 0.46);
+}
+
+.analysis-tab-shell.ats-soul-theme .btn-projections-only,
+.analysis-tab-shell.ats-soul-theme .btn-constellations-sweep-only {
+  border-radius: 10px;
+  padding: 0.82rem 1.1rem;
+  font-size: 0.82rem;
+}
+
+/* ============================================================================
+   5. Zona B: Integraciones y Mantenimiento Independiente
+   ============================================================================ */
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-panel {
+  background: rgba(11, 17, 30, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.72rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: 9px;
+  background: rgba(6, 9, 17, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  flex-wrap: wrap;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-seg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-seg-tab:hover {
+  color: #f8fafc;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-seg-tab.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #f8fafc;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-panel .config-block {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  gap: 0.72rem;
+  background: rgba(6, 10, 20, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-panel .lastfm-sync-block {
+  border-color: rgba(236, 72, 153, 0.28);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(236, 72, 153, 0.14), transparent 62%),
+    rgba(6, 10, 20, 0.84);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-panel .plex-sync-block {
+  border-color: rgba(245, 158, 11, 0.28);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(245, 158, 11, 0.14), transparent 62%),
+    rgba(6, 10, 20, 0.84);
+}
+
+.analysis-tab-shell.ats-soul-theme .ats-integrations-panel .artwork-precache-block {
+  border-color: rgba(56, 189, 248, 0.28);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(56, 189, 248, 0.14), transparent 62%),
+    rgba(6, 10, 20, 0.84);
+}
+
+.analysis-tab-shell.ats-soul-theme .artwork-standalone-section {
+  margin-top: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .lastfm-sync-desc {
+  margin: 0;
+}
+
+.analysis-tab-shell.ats-soul-theme .lastfm-kpi-grid {
+  margin-bottom: 0.15rem;
+  gap: 0.55rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .lastfm-kpi-pill {
+  background: rgba(11, 17, 30, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 9px;
+}
+
+.analysis-tab-shell.ats-soul-theme .lastfm-kpi-pill .kpi-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-tab-shell.ats-soul-theme .lastfm-sync-controls-row {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.analysis-tab-shell.ats-soul-theme .btn-lastfm-sync {
+  padding: 0.4rem 0.72rem;
+  font-size: 0.75rem;
+}
+
+.analysis-tab-shell.ats-soul-theme .btn-lastfm-sync:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   6. Modales Armonizados
+   ============================================================================ */
+
+.analysis-tab-shell.ats-soul-theme .pipeline-modal-card,
+.analysis-tab-shell.ats-soul-theme .precompute-modal-card {
+  background: rgba(11, 17, 30, 0.97);
+  border: 1px solid var(--ats-border-strong);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.analysis-tab-shell.ats-soul-theme .pipeline-modal-card.danger-card {
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+.analysis-tab-shell.ats-soul-theme .modal-key-input {
+  background: rgba(6, 9, 17, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+}
+
+.analysis-tab-shell.ats-soul-theme .modal-key-input:focus {
+  outline: none;
+  border-color: var(--ats-border-strong);
+  box-shadow: 0 0 0 3px var(--ats-glow-soft);
+}
+
+/* ============================================================================
+   7. Responsive
+   ============================================================================ */
+
+@media (max-width: 1120px) {
+  .analysis-tab-shell.ats-soul-theme .ats-integrations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .analysis-tab-shell.ats-soul-theme {
+    padding: 0.95rem 1rem 2rem;
+  }
+
+  .analysis-tab-shell.ats-soul-theme .ats-source-divider {
+    display: none;
+  }
+
+  .analysis-tab-shell.ats-soul-theme .ats-phases-grid {
+    grid-template-columns: 1fr;
+  }
+}

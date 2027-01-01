@@ -1,0 +1,600 @@
+/* Estilos del Modal Inspector Narrativo de Álbum y Tarjetas Clicables */
+
+.lyrics-modal-card.album-inspector-modal-card {
+  width: min(920px, 100%);
+  max-height: 90vh;
+}
+
+.album-inspector-head {
+  padding: 0.95rem 1.25rem;
+}
+
+.album-inspector-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.album-inspector-title-col h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: #f8fafc;
+}
+
+.album-inspector-artist {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.album-inspector-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.album-narrative-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+}
+
+.album-narrative-kind-pill.is-story {
+  border-color: rgba(192, 132, 252, 0.5);
+  background: rgba(168, 85, 247, 0.18);
+  color: #f3e8ff;
+}
+
+.album-narrative-kind-pill.is-thematic {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(14, 165, 233, 0.15);
+  color: #e0f2fe;
+}
+
+/* Reproductor persistente superior */
+.album-persistent-player-wrap {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: 0.55rem 1.25rem 0.65rem;
+  background: rgba(8, 13, 24, 0.72);
+  border-bottom: 1px solid var(--mts-divider, var(--border-subtle));
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.album-persistent-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+}
+
+.album-player-now-info {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+.album-player-now-info svg.is-pulsing {
+  color: var(--mts-accent, #38bdf8);
+}
+
+.album-player-now-title {
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-player-skip-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-shrink: 0;
+}
+
+/* Navegación sub-vista de pista */
+.album-subview-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.album-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.album-back-btn:hover {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.album-subview-step-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.album-subview-pos {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+/* Cuerpo del modal */
+.album-inspector-body {
+  padding: 1rem 1.25rem 1.15rem;
+  gap: 1rem;
+}
+
+.album-analyzing-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 9px;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  color: #f3e8ff;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.album-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.album-section-head h4 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f1f5f9;
+}
+
+.album-concept-lead {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.album-progression-box {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.55);
+  border-left: 2px solid var(--mts-accent, #38bdf8);
+}
+
+.album-taxonomies-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.album-motifs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.album-motifs-label {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-right: 0.15rem;
+}
+
+/* Sección de Historia Completa y Actos */
+.album-story-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 11px;
+  background: rgba(9, 14, 26, 0.76);
+  border: 1px solid var(--mts-border, var(--border-subtle));
+}
+
+.album-arc-epigraph {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--mts-accent, #a855f7);
+  background: rgba(15, 23, 42, 0.58);
+  border-radius: 0 7px 7px 0;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.album-full-story-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.album-full-story-prose p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.68;
+  color: #e2e8f0;
+}
+
+.album-legacy-story-hint {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.album-acts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.album-act-card {
+  padding: 0.68rem 0.8rem;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.album-act-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #f8fafc;
+}
+
+.album-act-card p {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.52;
+  color: #cbd5e1;
+}
+
+/* Lista de pistas narrativa inferior */
+.album-tracklist-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.album-tracklist-hint {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.album-story-tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.album-story-track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.62rem 0.78rem;
+  border-radius: 9px;
+  background: rgba(11, 17, 30, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.album-story-track-card:hover {
+  background: rgba(19, 28, 46, 0.9);
+  border-color: var(--mts-border-hover, rgba(148, 163, 184, 0.36));
+}
+
+.album-story-track-card.is-player-active {
+  background: rgba(18, 29, 49, 0.95);
+  border-color: var(--mts-accent, #38bdf8);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.16);
+}
+
+.album-story-track-card:focus-visible {
+  outline: 2px solid var(--mts-accent, #38bdf8);
+  outline-offset: 2px;
+}
+
+.album-story-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.album-story-track-left {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.album-track-play-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+
+.album-track-play-btn:hover,
+.album-track-play-btn.is-playing {
+  background: var(--mts-accent, #38bdf8);
+  border-color: var(--mts-accent, #38bdf8);
+  color: #020617;
+}
+
+.album-track-order-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.album-track-title {
+  font-size: 0.84rem;
+  color: #f8fafc;
+}
+
+.album-track-dur {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.album-track-theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.album-story-track-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  flex-shrink: 0;
+}
+
+.album-track-plays {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.album-story-track-narrative {
+  margin: 0;
+  padding-left: 1.95rem;
+  font-size: 0.79rem;
+  line-height: 1.56;
+  color: #cbd5e1;
+}
+
+.album-story-track-quote {
+  margin-left: 1.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-style: italic;
+  color: #94a3b8;
+}
+
+.album-inspector-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.album-foot-right-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.album-reprocess-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.album-reprocess-toggle:hover:not(:disabled) {
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.album-reprocess-toggle.is-active {
+  border-color: rgba(192, 132, 252, 0.65);
+  background: rgba(147, 51, 234, 0.2);
+  color: #f3e8ff;
+  box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.18) inset;
+}
+
+.album-reprocess-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.album-toggle-switch {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.album-reprocess-toggle.is-active .album-toggle-switch {
+  background: #a855f7;
+  border-color: #c084fc;
+}
+
+.album-toggle-thumb {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f8fafc;
+  transition: transform 0.16s ease;
+}
+
+.album-reprocess-toggle.is-active .album-toggle-thumb {
+  transform: translateX(12px);
+}
+
+.album-reprocess-queue-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem 1.15rem;
+  background: rgba(15, 23, 42, 0.78);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 0.76rem;
+  color: #e2e8f0;
+}
+
+.album-reprocess-queue-info {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.album-reprocess-queue-count {
+  font-weight: 600;
+  color: var(--mts-accent, #38bdf8);
+  white-space: nowrap;
+}
+
+.album-reprocess-queue-track {
+  color: #cbd5e1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.album-reprocess-queue-trackbar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+
+.album-reprocess-queue-fill {
+  height: 100%;
+  background: var(--mts-accent, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+/* Tarjetas de álbum clicables limpias en el listado */
+.lyric-track-row.album-card-row.is-clickable-album {
+  cursor: pointer;
+}
+
+.lyric-track-row.album-card-row.is-clickable-album:focus-visible {
+  outline: 2px solid var(--mts-accent, #38bdf8);
+  outline-offset: 2px;
+}
+
+.album-card-open-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 0.26rem 0.58rem;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.lyric-track-row.album-card-row.is-clickable-album:hover .album-card-open-hint {
+  border-color: var(--mts-accent, #38bdf8);
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.85);
+}

@@ -1,0 +1,50 @@
+# Entorno Python y bytecode
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Bases de datos SQLite y backups locales
+backend/*.db
+backend/*.db-*
+backend/*.db.bak*
+*.sqlite
+*.sqlite3
+
+# Cachés pesadas de IA, audio, carátulas y letras
+backend/.artwork_cache/
+backend/.enrichment_cache/
+backend/.lyrics_retag_backups/
+backend/.model_cache/
+backend/.projection_cache/
+backend/.waveform_cache/
+
+# Logs y volcados temporales
+*.log
+*.log.*
+backend/p1_audit.csv
+
+# Frontend (dependencias y build generado)
+frontend/node_modules/
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Binarios compilados localmente en Windows (generar con build_launcher.bat)
+/SonicAnima.exe
+/SonicAnima.pdb
+
+# Variables de entorno, secretos y configuración local de agentes
+AGENTS.local.md
+.forgejo*
+.env
+.env.*
+!.env.example
+
+# Sistema operativo e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
